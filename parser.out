@@ -1,0 +1,125 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    AND
+    BOOLEAN
+    COMMA
+    DIV
+    EQUAL
+    FALSE
+    GE
+    LE
+    OR
+    TIMES
+    TRUE
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> PROGRAM ID SEMI block DOT
+Rule 2     block -> variable_declaration compound_statement
+Rule 3     block -> compound_statement
+Rule 4     variable_declaration -> VAR var_list
+Rule 5     var_list -> IDENTIFIER COLON type SEMI var_list
+Rule 6     var_list -> IDENTIFIER COLON type SEMI
+Rule 7     type -> INTEGER
+Rule 8     compound_statement -> BEGIN statement_list END
+Rule 9     statement_list -> statement SEMI statement_list
+Rule 10    statement_list -> statement
+Rule 11    statement_list -> empty
+Rule 12    statement -> assignment
+Rule 13    statement -> if_statement
+Rule 14    statement -> while_statement
+Rule 15    statement -> compound_statement
+Rule 16    assignment -> IDENTIFIER ASSIGN expression
+Rule 17    if_statement -> IF expression THEN statement
+Rule 18    if_statement -> IF expression THEN statement ELSE statement
+Rule 19    while_statement -> WHILE expression DO statement
+Rule 20    expression -> simple_expression
+Rule 21    expression -> simple_expression relop simple_expression
+Rule 22    relop -> EQ
+Rule 23    relop -> NEQ
+Rule 24    relop -> LT
+Rule 25    relop -> LTE
+Rule 26    relop -> GT
+Rule 27    relop -> GTE
+Rule 28    simple_expression -> term
+Rule 29    simple_expression -> simple_expression addop term
+Rule 30    addop -> PLUS
+Rule 31    addop -> MINUS
+Rule 32    term -> factor
+Rule 33    term -> term mulop factor
+Rule 34    mulop -> MULTIPLY
+Rule 35    mulop -> DIVIDE
+Rule 36    factor -> IDENTIFIER
+Rule 37    factor -> NUMBER
+Rule 38    factor -> LPAREN expression RPAREN
+Rule 39    empty -> <empty>
+
+Terminals, with rules where they appear
+
+AND                  : 
+ASSIGN               : 16
+BEGIN                : 8
+BOOLEAN              : 
+COLON                : 5 6
+COMMA                : 
+DIV                  : 
+DO                   : 19
+DOT                  : 1
+ELSE                 : 18
+END                  : 8
+EQUAL                : 
+FALSE                : 
+GE                   : 
+GT                   : 26
+ID                   : 1
+IF                   : 17 18
+INTEGER              : 7
+LE                   : 
+LPAREN               : 38
+LT                   : 24
+MINUS                : 31
+NEQ                  : 23
+NUMBER               : 37
+OR                   : 
+PLUS                 : 30
+PROGRAM              : 1
+RPAREN               : 38
+SEMI                 : 1 5 6 9
+THEN                 : 17 18
+TIMES                : 
+TRUE                 : 
+VAR                  : 4
+WHILE                : 19
+error                : 
+
+Nonterminals, with rules where they appear
+
+DIVIDE               : 35
+EQ                   : 22
+GTE                  : 27
+IDENTIFIER           : 5 6 16 36
+LTE                  : 25
+MULTIPLY             : 34
+addop                : 29
+assignment           : 12
+block                : 1
+compound_statement   : 2 3 15
+empty                : 11
+expression           : 16 17 18 19 38
+factor               : 32 33
+if_statement         : 13
+mulop                : 33
+program              : 0
+relop                : 21
+simple_expression    : 20 21 21 29
+statement            : 9 10 17 18 18 19
+statement_list       : 8 9
+term                 : 28 29 33
+type                 : 5 6
+var_list             : 4 5
+variable_declaration : 2
+while_statement      : 14
+
